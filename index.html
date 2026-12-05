@@ -70,7 +70,7 @@ const ROLE_LABELS={student:"Ученик",teacher:"Учитель",starosta:"С�
 function roleName(role){return ROLE_LABELS[role]||"Без роли";}
 async function showAdminUsers(){
  const snap=await get(ref(db,"users"));
- const users=Object.entries(snap.val()||{}).filter(([id])=>id!==user.uid);
+ const users=Object.entries(snap.val()||{});
  $("modalTitle").textContent="Управление ролями пользователей";
  $("modalBody").innerHTML="";
  $("modalOk").classList.add("hidden");
@@ -78,11 +78,11 @@ async function showAdminUsers(){
  if(!users.length){$("modalBody").textContent="Пока нет других пользователей.";}
  users.forEach(([id,p])=>{
   const row=document.createElement("div");
-  row.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) 145px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)";
+  row.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) 130px auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)";
   const info=document.createElement("div");info.style.minWidth="0";
   const name=document.createElement("div");name.style.cssText="font-weight:700;overflow-wrap:anywhere";
   name.textContent=(p.avatar||"👤")+" "+(p.displayName||p.name||"Пользователь");
-  const sub=document.createElement("small");sub.className="muted";sub.textContent="Текущая роль: "+roleName(p.role);
+  const sub=document.createElement("small");sub.className="muted";sub.textContent="Текущая роль: "+roleName(p.role)+" · "+(p.verified?"✓ Подтверждён":"Без подтверждения");
   info.append(name,sub);
   const select=document.createElement("select");
   select.style.cssText="min-width:0;padding:9px 7px;border-radius:10px;background:#0d1426;color:var(--text);border:1px solid var(--line)";
@@ -90,7 +90,29 @@ async function showAdminUsers(){
   select.value=ROLE_LABELS[p.role]&&p.role!=="admin"?p.role:"student";
   const save=document.createElement("button");save.className="secondary";save.textContent="Сохранить";save.style.cssText="padding:9px 10px;font-size:12px";
   save.onclick=async()=>{if(user.uid!==ADMIN_UID){alert("Недостаточно прав.");return;}try{await update(ref(db,"users/"+id),{role:select.value,roleUpdatedAt:Date.now(),roleUpdatedBy:user.uid});sub.textContent="Текущая роль: "+roleName(select.value);save.textContent="Готово";setTimeout(()=>save.textContent="Сохранить",1200);}catch(e){alert(humanError(e));}};
-  row.append(info,select,save);$("modalBody").append(row);
+  const verify=document.createElement("button");
+  verify.className="secondary";
+  verify.style.cssText="padding:9px 10px;font-size:12px;white-space:nowrap";
+  verify.textContent=p.verified?"Снять ✓":"Выдать ✓";
+  verify.onclick=async()=>{
+   if(user.uid!==ADMIN_UID){alert("Недостаточно прав.");return;}
+   try{
+    if(p.verified){
+     await update(ref(db,"users/"+id),{verified:false,identityNumber:null,verifiedAt:null,verifiedBy:null});
+     p.verified=false;
+     verify.textContent="Выдать ✓";
+     sub.textContent="Текущая роль: "+roleName(p.role)+" · Без подтверждения";
+    }else{
+     const counter=await runTransaction(ref(db,"identityCounter"),n=>(n||0)+1);
+     const number="121-ID-"+String(counter.snapshot.val()).padStart(6,"0");
+     await update(ref(db,"users/"+id),{verified:true,identityNumber:number,verifiedAt:Date.now(),verifiedBy:user.uid});
+     p.verified=true;
+     verify.textContent="Снять ✓";
+     sub.textContent="Текущая роль: "+roleName(p.role)+" · ✓ Подтверждён · "+number;
+    }
+   }catch(e){alert(humanError(e));}
+  };
+  row.append(info,select,save,verify);$("modalBody").append(row);
  });
  $("modal").classList.remove("hidden");
 }
