@@ -664,6 +664,7 @@ input::placeholder,textarea::placeholder{color:#887d74!important}
 <div id="behaviorModal" class="behavior-modal hidden" onclick="if(event.target===this)closeBehaviorMark()">
  <div class="behavior-modal-card" role="dialog" aria-modal="true" aria-labelledby="behaviorModalTitle">
   <h2 id="behaviorModalTitle">Выставление отметки</h2>
+  <button class="grade-modal-close" type="button" aria-label="Закрыть" onclick="closeBehaviorMark()">×</button>
   <div class="behavior-modal-meta">Ученик: <b id="behaviorModalStudent"></b><br>Дата: <b id="behaviorModalDate"></b></div>
   <label style="font-size:12px;font-weight:650;color:#68748b">Выберите отметку</label>
   <div class="behavior-mark-options">
@@ -1070,4 +1071,33 @@ window.showPage=p=>{if(profile?.role==="student"&&!["mygrades","help","library"]
 document.querySelectorAll(".nav[data-page]").forEach(x=>x.addEventListener("click",()=>showPage(x.dataset.page)));
 window.logout=()=>signOut(auth);
 </script>
+
+<style id="yadro-grade-modal-redesign">
+/* Новое окно выставления оценки в стиле кабинета Ядро */
+#behaviorModal{background:rgba(8,7,6,.82)!important;backdrop-filter:blur(8px);padding:20px!important}
+#behaviorModal .behavior-modal-card{position:relative;width:min(520px,100%)!important;max-height:min(88vh,760px);overflow-y:auto;background:linear-gradient(145deg,#211e1b,#171615)!important;color:#f4eee8!important;border:1px solid #554235!important;border-radius:20px!important;padding:30px!important;box-shadow:0 28px 90px #000b,0 0 0 1px #e7794220!important}
+#behaviorModal .behavior-modal-card:before{content:"";display:block;width:42px;height:4px;border-radius:9px;background:#e87948;margin:0 0 20px}
+#behaviorModal .behavior-modal-card h2{font-size:23px!important;letter-spacing:-.4px;color:#fff4ec!important;margin:0 42px 8px 0!important}
+#behaviorModal .grade-modal-close{position:absolute;right:22px;top:22px;width:36px;height:36px;border:1px solid #51443a;border-radius:11px;background:#2b2723;color:#e9d8cb;font-size:24px;line-height:1;cursor:pointer}
+#behaviorModal .grade-modal-close:hover{background:#493024;border-color:#e87948;color:#fff}
+#behaviorModal .behavior-modal-meta{background:#2a2521;border:1px solid #44382f;border-radius:12px;padding:13px 15px;margin:16px 0 22px!important;color:#b9aaa0!important;line-height:1.9!important;font-size:13px!important}
+#behaviorModal .behavior-modal-meta b{color:#fff0e5}
+#behaviorModal .behavior-modal-card>label{display:block;color:#e7d8cc!important;font-size:13px!important;font-weight:700!important;margin-bottom:10px}
+#behaviorModal .behavior-mark-options{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0 0 20px!important}
+#behaviorModal .behavior-mark-option{height:54px!important;border:1px solid #4a4038!important;border-radius:12px!important;background:#292522!important;color:#f2e9e2!important;font-size:19px!important;font-weight:800!important;transition:background .15s,border-color .15s,transform .15s}
+#behaviorModal .behavior-mark-option:hover{background:#3a2a22!important;border-color:#e87948!important;transform:translateY(-1px)}
+#behaviorModal .behavior-mark-option.selected{background:#e87948!important;border-color:#e87948!important;color:#1a120e!important;box-shadow:0 5px 18px #e8794840}
+#behaviorModal .field{margin:14px 0!important}
+#behaviorModal .field label{color:#d8c9bd!important;font-size:12px!important;font-weight:700!important}
+#behaviorModal input,#behaviorModal textarea{box-sizing:border-box;width:100%;background:#211e1b!important;color:#fff2e9!important;border:1px solid #51443a!important;border-radius:11px!important;padding:12px 14px!important;outline:none}
+#behaviorModal input:focus,#behaviorModal textarea:focus{border-color:#e87948!important;box-shadow:0 0 0 3px #e8794820}
+#behaviorModal textarea{min-height:88px!important;resize:vertical}
+#behaviorModal input::placeholder,#behaviorModal textarea::placeholder{color:#8e8178}
+#behaviorModal .behavior-modal-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid #40362f;padding-top:18px;margin-top:22px!important}
+#behaviorModal .behavior-modal-actions button{min-height:42px;border-radius:11px!important;padding:0 17px!important;font-weight:750}
+#behaviorModal .behavior-modal-actions .primary{background:#e87948!important;color:#1a120e!important;border:1px solid #e87948!important}
+#behaviorModal .behavior-modal-actions .soft{background:#302a25!important;color:#eee1d7!important;border:1px solid #51443a!important}
+#behaviorModal #deleteBehaviorMarkBtn{background:#382322!important;color:#ffaaa3!important;border:1px solid #75413b!important}
+@media(max-width:520px){#behaviorModal{padding:12px!important}#behaviorModal .behavior-modal-card{padding:22px!important;border-radius:16px!important}#behaviorModal .behavior-mark-options{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#behaviorModal .behavior-mark-option{height:48px!important}#behaviorModal .behavior-modal-actions button{flex:1}#behaviorModal #deleteBehaviorMarkBtn{flex-basis:100%;margin-right:0!important}}
+</style>
 </body></html>
