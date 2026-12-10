@@ -332,6 +332,37 @@ tbody tr:hover{background:#29231f!important}
 @media(max-width:760px){.shell>aside:first-child{background:#191817!important}.top{background:#191715!important}}
 </style>
 
+
+<style id="yadro-dark-cells-fix">
+/* Убираем оставшиеся белые ячейки таблиц и журнала */
+.behavior-journal,.behavior-journal thead,.behavior-journal tbody,
+.behavior-journal tr,.behavior-journal th,.behavior-journal td,
+.behavior-journal td:first-child,.behavior-journal td.mark-cell,
+.gradebook-table,.gradebook-table th,.gradebook-table td,
+.journal-table,.journal-table th,.journal-table td,
+.attendance-table,.attendance-table th,.attendance-table td,
+table,thead,tbody,tr,th,td{
+  background-color:#1b1a18!important;
+  color:#eee5de!important;
+  border-color:#39332e!important;
+}
+.behavior-journal tr:hover td,table tr:hover td{background-color:#29231f!important}
+.behavior-journal th,table th{background-color:#24211f!important;color:#c5b8ae!important}
+.behavior-journal td:first-child,table td:first-child{background-color:#211f1d!important}
+.behavior-journal td.mark-cell,.mark-cell{background-color:#211f1d!important}
+.mark-cell-button,.mark-cell button,.behavior-journal button{
+  background-color:#30251f!important;color:#f0a17e!important;border-color:#514035!important
+}
+.mark-cell-button.mark-Н,.mark-cell-button.mark-Б,.mark-cell-button.mark-У,
+.mark.mark-Н,.mark.mark-Б,.mark.mark-У{background-color:#3a3020!important;color:#edc47b!important}
+.mark-cell-button.mark-2,.mark.mark-2{background-color:#3b2222!important;color:#ff9a9a!important}
+.mark-cell-button.mark-3,.mark.mark-3{background-color:#3a3020!important;color:#edc47b!important}
+.mark-cell-button.mark-4,.mark-cell-button.mark-5,.mark.mark-4,.mark.mark-5{background-color:#1e352b!important;color:#8bd5ae!important}
+input,select,textarea,option{background-color:#211f1d!important;color:#f2ece6!important;border-color:#484039!important}
+input::placeholder,textarea::placeholder{color:#887d74!important}
+.modal,.modal-content,.dropdown-menu,.popover,.profile-menu{background-color:#1b1a18!important;color:#f2ece6!important;border-color:#484039!important}
+</style>
+
 </head>
 <body>
 <div id="authView" class="authbg hidden">
