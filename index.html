@@ -1100,4 +1100,33 @@ window.logout=()=>signOut(auth);
 #behaviorModal #deleteBehaviorMarkBtn{background:#382322!important;color:#ffaaa3!important;border:1px solid #75413b!important}
 @media(max-width:520px){#behaviorModal{padding:12px!important}#behaviorModal .behavior-modal-card{padding:22px!important;border-radius:16px!important}#behaviorModal .behavior-mark-options{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#behaviorModal .behavior-mark-option{height:48px!important}#behaviorModal .behavior-modal-actions button{flex:1}#behaviorModal #deleteBehaviorMarkBtn{flex-basis:100%;margin-right:0!important}}
 </style>
+
+<style id="yadro-grade-modal-compact">
+/* Компактные пропорции окна оценки — без изменения логики */
+#behaviorModal{padding:14px!important}
+#behaviorModal .behavior-modal-card{
+  width:min(440px,calc(100vw - 28px))!important;
+  max-height:86vh!important; overflow-y:auto!important;
+  padding:20px!important; border-radius:16px!important;
+}
+#behaviorModal .behavior-modal-card:before{margin-bottom:13px!important}
+#behaviorModal .behavior-modal-card h2{font-size:19px!important;margin-bottom:6px!important}
+#behaviorModal .grade-modal-close{right:16px!important;top:16px!important;width:31px!important;height:31px!important;font-size:21px!important}
+#behaviorModal .behavior-modal-meta{padding:9px 11px!important;margin:10px 0 14px!important;font-size:11px!important;line-height:1.65!important;border-radius:10px!important}
+#behaviorModal .behavior-modal-card>label{font-size:12px!important;margin-bottom:7px!important}
+#behaviorModal .behavior-mark-options{gap:7px!important;margin-bottom:13px!important}
+#behaviorModal .behavior-mark-option{height:44px!important;border-radius:9px!important;font-size:17px!important}
+#behaviorModal .field{margin:9px 0!important}
+#behaviorModal .field label{font-size:11px!important}
+#behaviorModal input{padding:9px 11px!important;border-radius:9px!important}
+#behaviorModal textarea{min-height:64px!important;padding:9px 11px!important;border-radius:9px!important}
+#behaviorModal .behavior-modal-actions{gap:7px!important;padding-top:12px!important;margin-top:13px!important}
+#behaviorModal .behavior-modal-actions button{min-height:36px!important;padding:0 12px!important;border-radius:9px!important;font-size:12px!important}
+@media(max-width:520px){
+ #behaviorModal{padding:10px!important}
+ #behaviorModal .behavior-modal-card{width:calc(100vw - 20px)!important;padding:17px!important;max-height:88vh!important}
+ #behaviorModal .behavior-mark-option{height:42px!important}
+}
+</style>
+
 </body></html>
